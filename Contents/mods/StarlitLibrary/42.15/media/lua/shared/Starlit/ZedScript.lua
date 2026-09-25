@@ -34,6 +34,9 @@ local ZedScript = {}
 ---@return Chunk chunk Representation of the data contained in the chunk.
 ---@nodiscard
 function ZedScript.loadChunk(chunk)
+    -- remove all comments
+    chunk = string.gsub(chunk, "/%*.-%*/", "")
+
     ---@type Chunk[]
     local chunkStack = {
         {
