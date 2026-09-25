@@ -120,5 +120,16 @@ function ZedScript.loadChunk(chunk)
     return chunkStack[1]
 end
 
+---.. versionadded:: v2.2.0
+---
+---Creates a chunk containing each block that created a script object.
+---This can be useful to extract information that isn't exposed by the final script object.
+---@param object BaseScriptObject Object whose scripts to create.
+---@return Chunk chunk Chunk containing every block that created the script object.
+---@nodiscard
+function ZedScript.scriptObjectToChunk(object)
+    local scriptString = table.concat(object:getScriptLines():toArray() --[[@as string[] ]], "\n")
+    return ZedScript.loadChunk(scriptString)
+end
 
 return ZedScript
